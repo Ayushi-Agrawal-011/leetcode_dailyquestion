@@ -1,26 +1,17 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-      int[]ans=new int[2];
-      HashSet<Integer> ll=new HashSet<>();
-      for(int x:nums){
-        ll.add(x);
-      }
-      for(int i=0;i<nums.length;i++){
-        int x=nums[i];
-        int y=target-nums[i];
-        if(ll.contains(y)){
-            ans[0]=i+1;
-            int ei=i+1;
-            while(ei<nums.length){
-                if(nums[ei]==y)
-                break;
-                ei++;
-            }
-            ei++;
-            ans[1]=ei;
-break;
+      int si=0,ei=nums.length-1;
+      while(si<ei){
+        int sum=nums[si]+nums[ei];
+        if(sum==target){
+            return new int[]{si+1,ei+1};
         }
+        if(sum<target){
+            si++;
+        }
+        else
+        ei--;
       }
-      return ans;
+      return new int []{-1,-1};
     }
 }
